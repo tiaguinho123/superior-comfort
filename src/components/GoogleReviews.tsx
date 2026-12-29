@@ -152,7 +152,7 @@ export default function GoogleReviews() {
                 }}
               />
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-slate-900 text-base">{r.name}</p>
+                <p className="font-bold text-slate-900 text-base whitespace-nowrap">{r.name}</p>
                 <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                   <div className="flex gap-0.5" aria-label="5 out of 5 stars">
                     {[...Array(r.stars)].map((_, i) => (
@@ -196,7 +196,7 @@ export default function GoogleReviews() {
                     setTimeout(() => { setCurrent(i); setIsAnimating(false); }, 300);
                   }
                 }}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${i === current ? 'scale-125' : 'bg-slate-200'}`}
+                className={`w-2.5 h-2.5 min-h-0 rounded-full transition-all ${i === current ? 'scale-125' : 'bg-slate-200'}`}
                 style={i === current ? { backgroundColor: '#5d9d5c' } : undefined}
                 role="tab"
                 aria-selected={i === current}

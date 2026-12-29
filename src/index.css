@@ -39,11 +39,16 @@ img {
   max-width: 100%;
 }
 
-/* Improve tap target size on mobile */
-button, a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+/* Improve tap target size on mobile.
+   Must live in @layer base: unlayered CSS beats Tailwind v4 utilities,
+   so a global `a { display: inline-flex }` turned block cards (links)
+   into squeezed flex rows on mobile (testimonials bug). */
+@layer base {
+  button, a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 /* Hamburger: hide on md+ screens (safety rule for Tailwind v4) */
